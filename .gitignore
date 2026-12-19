@@ -1,0 +1,31 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+out/
+build/
+*.exe
+
+# Local test / release artifacts
+*.zip
+*.log
+*.tmp
+*.bak
+.testdeps/
+.builder-tools/
+.electron-cache/
+.npmcache/
+
+# Local settings and secrets
+.env
+.env.*
+config.json
+*.pem
+*.pfx
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

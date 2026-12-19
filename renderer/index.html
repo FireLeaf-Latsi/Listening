@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://*.hdslb.com https://*.bilibili.com; style-src 'self'; script-src 'self'; connect-src 'self' http://127.0.0.1:* ws://127.0.0.1:* wss://*.bilibili.com:* https://*.bilibili.com https://*.bilivideo.com https://*.bilivideo.cn https://*.biliapi.net; media-src 'self' blob: http://127.0.0.1:*; object-src 'none'">
+  <title>Listening</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="shell" id="shell">
+    <header class="top" id="dragBar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M4 14v-2a8 8 0 0 1 16 0v2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <path d="M4 14h3v5H5a1 1 0 0 1-1-1v-4Zm16 0h-3v5h2a1 1 0 0 0 1-1v-4Z" fill="currentColor"/>
+          </svg>
+        </div>
+        <div class="brand-copy">
+          <div class="brand-title">Listening <span class="version">v1.8.0</span></div>
+          <div class="room-title" id="roomTitle">选择一个直播间开始收听</div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button class="account-chip" id="accountBtn" type="button" title="登录 B 站账号">
+          <img id="accountAvatar" alt="" hidden>
+          <span id="accountName">未登录</span>
+        </button>
+        <button class="icon-btn" id="settingsBtn" type="button" title="设置" aria-label="设置">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z" stroke="currentColor" stroke-width="2"/><path d="M19 12a7 7 0 0 0-.1-1l2-1.5-2-3.4-2.4 1a7 7 0 0 0-1.7-1L14.5 3h-4l-.3 2.1a7 7 0 0 0-1.7 1l-2.4-1-2 3.4L6.1 11a7 7 0 0 0 0 2l-2 1.5 2 3.4 2.4-1a7 7 0 0 0 1.7 1l.3 2.1h4l.3-2.1a7 7 0 0 0 1.7-1l2.4 1 2-3.4-2-1.5c.1-.3.1-.7.1-1Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="icon-btn quit" id="quitBtn" type="button" title="退出软件" aria-label="退出软件">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M6.4 6.4a8 8 0 1 0 11.2 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <button class="icon-btn" id="closeBtn" type="button" title="关闭（按设置最小化到托盘或退出）" aria-label="关闭">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="controls">
+      <button class="play-btn" id="playBtn" type="button" title="播放/暂停" aria-label="播放">
+        <svg id="playIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+      </button>
+      <button class="round-btn" id="refreshBtn" type="button" title="刷新当前直播音频流" aria-label="刷新音频">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 5v6h-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="volume-box">
+        <button class="icon-btn small" id="muteBtn" type="button" title="静音/取消静音" aria-label="静音">🔊</button>
+        <input id="volumeSlider" type="range" min="0" max="1" step="0.01" value="0.8" aria-label="音量">
+        <span class="volume-value" id="volumeValue">80%</span>
+      </div>
+      <button class="tool-btn" id="followBtn" type="button" title="查看关注中正在直播的直播间">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 20s-7-4.3-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.7-7 10-7 10Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+        <span>关注</span>
+      </button>
+      <button class="tool-btn" id="chatBtn" type="button" title="打开当前直播间聊天区">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 6h14v9H9l-4 4V6Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+        <span>聊天</span>
+      </button>
+      <button class="tool-btn icon-only" id="jumpBtn" type="button" title="在默认浏览器打开当前直播间" aria-label="在默认浏览器打开当前直播间">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M11 5H6a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+
+    <div class="status-line" id="statusLine">
+      <span class="status-dot" id="statusDot"></span>
+      <span id="statusText">未选择直播间</span>
+    </div>
+
+    <section class="panel" id="panel" hidden>
+      <div class="panel-head">
+        <strong id="panelTitle">关注直播</strong>
+        <button class="icon-btn small" id="collapseBtn" type="button" title="收起面板" aria-label="收起面板">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+        </button>
+      </div>
+
+      <div class="pane" id="followPane">
+        <div class="room-input-row">
+          <input id="roomInput" type="text" inputmode="numeric" placeholder="输入直播间号，例如 7734200" aria-label="直播间号">
+          <button class="primary-btn" id="roomGoBtn" type="button">进入</button>
+        </div>
+        <div class="pane-actions">
+          <span class="pane-hint" id="followHint">登录后可查看关注的直播间</span>
+          <button class="text-btn" id="followRefreshBtn" type="button">刷新</button>
+        </div>
+        <div class="room-list" id="followList"></div>
+      </div>
+
+      <div class="pane" id="chatPane" hidden>
+        <div class="chat-head">
+          <span id="chatRoomLabel"></span>
+          <span class="chat-conn" id="chatConn">未连接</span>
+        </div>
+        <div class="chat-list" id="chatList" aria-live="polite"></div>
+        <form class="chat-form" id="chatForm">
+          <input id="chatInput" type="text" autocomplete="off" placeholder="登录后可发送弹幕" aria-label="弹幕内容">
+          <span class="char-count" id="charCount">0</span>
+          <button class="primary-btn" id="sendBtn" type="submit">发送</button>
+        </form>
+      </div>
+
+      <div class="pane" id="settingsPane" hidden>
+        <div class="account-card">
+          <img id="settingsAvatar" alt="" hidden>
+          <div class="account-info">
+            <strong id="settingsName">未登录</strong>
+            <small id="settingsLoginHint">支持扫码或短信验证码登录；登录后可关注、发弹幕</small>
+          </div>
+          <button class="text-btn" id="loginBtn" type="button">登录</button>
+          <button class="text-btn danger" id="logoutBtn" type="button" hidden>退出登录</button>
+        </div>
+
+        <div class="setting-block">
+          <div class="setting-title">点击关闭按钮时</div>
+          <label class="radio-row"><input type="radio" name="closeAction" value="tray"><span>最小化到托盘（声音继续播放）</span></label>
+          <label class="radio-row"><input type="radio" name="closeAction" value="exit"><span>直接退出软件</span></label>
+          <label class="radio-row"><input type="radio" name="closeAction" value="ask"><span>每次询问</span></label>
+        </div>
+
+        <label class="switch-row">
+          <span><strong>窗口置顶</strong><small>始终显示在其他窗口上方</small></span>
+          <input id="alwaysOnTop" type="checkbox">
+        </label>
+
+        <div class="about">
+          <p>只播放 B 站直播的独立音频轨，不下载视频画面。</p>
+          <p>账号数据保存在本机浏览会话中；扩展不收集、不上传你的账号信息。</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <audio id="audio" preload="none" aria-label="直播音频" hidden></audio>
+  <video id="hlsVideo" class="hls-video" preload="none" playsinline aria-hidden="true"></video>
+  <div class="toast" id="toast" role="status" hidden></div>
+
+  <script src="hls.min.js"></script>
+  <script src="mpegts.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

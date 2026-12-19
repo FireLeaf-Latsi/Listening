@@ -1,0 +1,72 @@
+{
+  "name": "listening",
+  "productName": "Listening",
+  "version": "1.8.0",
+  "description": "Listening: B站直播纯音频播放器，悬浮小控件、关注直播列表、聊天弹幕、托盘后台",
+  "main": "main.js",
+  "author": "Listening contributors",
+  "license": "MIT",
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/FireLeaf-Latsi/Listening.git"
+  },
+  "homepage": "https://github.com/FireLeaf-Latsi/Listening#readme",
+  "bugs": {
+    "url": "https://github.com/FireLeaf-Latsi/Listening/issues"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win portable --x64",
+    "dist": "electron-builder --win portable --x64",
+    "build:dir": "electron-builder --win dir --x64",
+    "build:custom": "npm run build:dir && makensis build-portable.nsi"
+  },
+  "devDependencies": {
+    "electron": "33.2.0",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "com.listening.app",
+    "productName": "Listening",
+    "asar": true,
+    "electronDist": "node_modules/electron/dist",
+    "npmRebuild": false,
+    "compression": "maximum",
+    "electronLanguages": [
+      "zh-CN",
+      "en-US"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "lib/**/*",
+      "renderer/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/icon.ico",
+      "requestedExecutionLevel": "asInvoker",
+      "artifactName": "Listening.exe"
+    },
+    "portable": {
+      "artifactName": "Listening.exe",
+      "requestExecutionLevel": "user"
+    }
+  }
+}
