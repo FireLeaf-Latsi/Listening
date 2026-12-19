@@ -100,13 +100,14 @@ makensis build-portable.nsi
 ```text
 main.js               Electron 主进程：窗口、托盘、登录、配置、IPC、退出行为
 preload.js            contextBridge 暴露受限 API
-lib/bili.js           B 站 API 客户端、WBI 签名、弹幕和进房上报
+lib/bili.js           B 站 API 客户端、WBI 签名、弹幕和音频地址解析
 lib/audio-proxy.js    本地音频 FLV 代理和纯音频校验
 renderer/             悬浮控件 UI、播放器、关注列表、聊天和设置
   app.js
   index.html
   styles.css
   mpegts.min.js
+  hls.min.js
 assets/               图标
 tools/                图标生成脚本
 build-portable.nsi    自定义便携版 NSIS 封装
