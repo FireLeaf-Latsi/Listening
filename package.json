@@ -1,7 +1,7 @@
 {
   "name": "listening",
   "productName": "Listening",
-  "version": "1.8.0",
+  "version": "1.9.0",
   "description": "Listening: B站直播纯音频播放器，悬浮小控件、关注直播列表、聊天弹幕、托盘后台",
   "main": "main.js",
   "author": "Listening contributors",
@@ -20,10 +20,8 @@
   },
   "scripts": {
     "start": "electron .",
-    "build": "electron-builder --win portable --x64",
-    "dist": "electron-builder --win portable --x64",
-    "build:dir": "electron-builder --win dir --x64",
-    "build:custom": "npm run build:dir && makensis build-portable.nsi"
+    "build": "electron-builder --win dir --x64",
+    "dist": "electron-builder --win dir --x64"
   },
   "devDependencies": {
     "electron": "33.2.0",
@@ -54,7 +52,7 @@
     "win": {
       "target": [
         {
-          "target": "portable",
+          "target": "dir",
           "arch": [
             "x64"
           ]
@@ -63,10 +61,6 @@
       "icon": "assets/icon.ico",
       "requestedExecutionLevel": "asInvoker",
       "artifactName": "Listening.exe"
-    },
-    "portable": {
-      "artifactName": "Listening.exe",
-      "requestExecutionLevel": "user"
     }
   }
 }

@@ -20,25 +20,34 @@ B站直播纯音频悬浮小控件。优先播放直播间的独立纯音频 FLV
 
 ## 下载与使用
 
-当前版本：**v1.8.0**
+当前版本：**v1.9.0**
 
 ### 如何下载 Release 版本
 
 1. 打开 [Releases 页面](https://github.com/FireLeaf-Latsi/Listening/releases)。
-2. 找到 **Listening v1.8.0**。
-3. 在 **Assets** 中下载 [`Listening-1.8.0-win-x64.zip`](https://github.com/FireLeaf-Latsi/Listening/releases/download/v1.8.0/Listening-1.8.0-win-x64.zip)。
-4. 解压压缩包，运行其中的 `Listening.exe`。
+2. 找到 **Listening v1.9.0**。
+3. 在 **Assets** 中下载 [`Listening-1.9.0-win-x64.zip`](https://github.com/FireLeaf-Latsi/Listening/releases/download/v1.9.0/Listening-1.9.0-win-x64.zip)。
+4. **完整解压**压缩包，进入解压出的文件夹，运行其中的 `Listening.exe`。
 
-> 代码页上的 “Download ZIP” 只是源码；要直接使用程序，请下载 Release 里的 `Listening-1.8.0-win-x64.zip`。
+> 代码页上的 “Download ZIP” 只是源码；要直接使用程序，请下载 Release 里的 `Listening-1.9.0-win-x64.zip`。
+>
+> **不要只把 `Listening.exe` 单独拖出来**：它旁边的 `resources`、DLL 等文件是运行必需的。也不要每次运行都重新解压一份。
+
+### 权限与 SmartScreen
+
+从 1.9.0 起不再使用自解压 NSIS 外壳，而是直接分发解压即用的 Electron 目录：
+
+- **不需要安装，也不需要管理员权限**；请不要右键选择“以管理员身份运行”。
+- 建议解压到用户可写目录（如 `D:\Apps\Listening` 或桌面），不要放进 `C:\Program Files`。
+- 当前构建**未签名**，第一次运行 `Listening.exe` 时可能看到 SmartScreen 提示。确认来源后点击「更多信息 → 仍要运行」。
+- 同一个已解压的 `Listening.exe` 被允许运行后，后续正常启动不应重复出现 SmartScreen；**如果每次仍提示，请检查旧快捷方式/文件属性里的“以管理员身份运行此程序”是否被勾选，以及 Windows 11 的 Smart App Control 或企业安全策略**。
+- 旧版 1.8.0 的 `%LOCALAPPDATA%\Listening\app-1.8.0` 缓存可以删除；1.9.0 不再使用自解压缓存目录。
+- 账号、设置仍保存在 `%APPDATA%` 下的用户目录中。
 
 - 系统要求：Windows 10/11 x64。
-- 单文件便携版，无需安装 Node.js 或 Electron。
-- 当前构建未签名，Windows SmartScreen 可能提示；确认来源可信后再运行。
-- Release 压缩包 SHA-256：`3E02E485856F97794B9BA61DB321855C7E7E582FC2F2185B40C14531C58C5620`
-- EXE SHA-256：`3F84B2C6F53BC04F83BAFCD18F51F9590647696B5694ED4C155CE5E4649560B9`
-- 压缩包内的 `SHA256SUMS.txt` 也包含校验值。
-
-首次运行会把 Electron 运行时解压到 `%LOCALAPPDATA%\Listening\app-1.8.0`，后续启动直接复用；账号和设置保存在 `%APPDATA%` 下的用户目录中。
+- 无需安装 Node.js 或 Electron，也不需要安装程序。
+- Release 压缩包和 EXE 的 SHA-256 请以对应 Release 页面及包内 `SHA256SUMS.txt` 为准。
+- 要完全消除未签名首次提示，需要正式代码签名或 Microsoft Store 分发。
 
 ### 快速操作
 
@@ -76,22 +85,20 @@ npm start
 
 ## 构建
 
-标准便携版：
+构建解压即用的 Windows x64 目录：
 
 ```powershell
 npm run build
 ```
 
-生成 `dist\Listening.exe`。这是 electron-builder 的标准便携版。
-
-本仓库发布包使用的是自定义 NSIS 封装（首次运行缓存运行时）：
+输出为 `dist\win-unpacked\Listening.exe`。发布包应完整压缩这个目录（包括同目录下的 DLL 和 `resources`），不要把 `Listening.exe` 单独提取出来：
 
 ```powershell
-npm run build:dir
-makensis build-portable.nsi
+Copy-Item -Recurse dist\win-unpacked dist\Listening-1.9.0-win-x64
+Compress-Archive -Path dist\Listening-1.9.0-win-x64 -DestinationPath dist\Listening-1.9.0-win-x64.zip
 ```
 
-`build-portable.nsi` 需要把 `app-1.8.0` 中的版本号与 `package.json` 保持一致；`makensis` 需在 `PATH` 中。
+1.9.0 起不再使用自解压 NSIS 封装；该方式会让每次启动都重新检查解压出的内层 EXE，并可能引入管理员权限问题。
 
 ## 项目结构
 
@@ -108,7 +115,6 @@ renderer/             悬浮控件 UI、播放器、关注列表、聊天和设�
   hls.min.js
 assets/               图标
 tools/                图标生成脚本
-build-portable.nsi    自定义便携版 NSIS 封装
 ```
 
 ## 已知限制
@@ -129,7 +135,7 @@ build-portable.nsi    自定义便携版 NSIS 封装
 
 - 检查安全软件、代理、VPN 或企业网络策略是否拦截了 `Listening.exe` 或 B 站域名；
 - 在符合政策的前提下，将 `*.bilibili.com`、`*.hdslb.com` 和本机 `127.0.0.1` 加入允许列表；
-- 使用 1.8.0 或更高版本，并先用 Release 压缩包验证。
+- 使用 1.9.0 或更高版本，并先用 Release 压缩包验证。
 
 ## 第三方组件
 
