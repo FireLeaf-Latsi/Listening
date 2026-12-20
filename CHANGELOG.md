@@ -3,7 +3,8 @@
 ## 1.9.2
 
 - 回退到稳定版 Electron 45.8.2（46 beta 的自动 NUL 修复在本机未生效）。
-- 新增 `Listening.exe` 启动器，自动带 `--no-stdio-init` 启动 `Listening-runtime.exe`；这是 Electron 维护者针对 NUL 设备不可用场景给出的参数。
+- 新增 `Listening.exe` 启动器，自动带 `--no-stdio-init --disable-gpu-sandbox` 启动 `Listening-runtime.exe`。
+- `--no-stdio-init` 是 Electron 维护者针对 NUL 设备不可用场景给出的参数；`--disable-gpu-sandbox` 用于避免本机 GPU 子进程沙箱崩溃循环（托盘图标一闪就退出）。
 - 保持解压即用目录版，不再使用自解压外壳。
 
 ## 1.9.1

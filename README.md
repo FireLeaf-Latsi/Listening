@@ -33,13 +33,15 @@ B站直播纯音频悬浮小控件。优先播放直播间的独立纯音频 FLV
 >
 > **不要只把 `Listening.exe` 单独拖出来**：它旁边的 `Listening-runtime.exe`、`resources`、DLL 等文件都是运行必需的。也不要每次运行都重新解压一份。
 >
-> `Listening.exe` 是一个很小的启动器：它会带上 `--no-stdio-init` 参数启动同目录的 `Listening-runtime.exe`。请不要删除、改名或直接双击 `Listening-runtime.exe`。
+> `Listening.exe` 是一个很小的启动器：它会带上 `--no-stdio-init --disable-gpu-sandbox` 参数启动同目录的 `Listening-runtime.exe`。请不要删除、改名或直接双击 `Listening-runtime.exe`。
 
 ### 权限与 SmartScreen
 
 从 1.9.0 起不再使用自解压 NSIS 外壳，而是直接分发解压即用的 Electron 目录。
 
 > 1.9.2 使用**稳定版 Electron 45.8.2**。在 Windows 的 `NUL` 设备不可用时，Electron 33 及稳定版 45 仍会在原生启动阶段崩溃（`EXCEPTION_BREAKPOINT`，Electron issue #44881）。Electron 官方对此场景给出的方案是显式传入 `--no-stdio-init`；因此 `Listening.exe` 启动器会传入该参数。46 beta 的自动修复未能在本机解决问题，所以已回退到稳定版 45.8.2。
+>
+> 本机还会遇到 Electron **GPU 子进程崩溃循环**：托盘图标闪一下后应用退出。原因是 GPU 子进程的沙箱无法读取当前 Windows 用户目录中的安装文件。启动器额外传入 `--disable-gpu-sandbox` 后应用稳定运行；窗口、托盘和音频仍可用。
 
 - **不需要安装，也不需要管理员权限**；请不要右键选择“以管理员身份运行”。
 - 建议解压到用户可写目录（如 `D:\Apps\Listening` 或桌面），不要放进 `C:\Program Files`。
@@ -109,7 +111,7 @@ Copy-Item -Recurse dist\win-unpacked dist\Listening-1.9.2-win-x64
 Compress-Archive -Path dist\Listening-1.9.2-win-x64 -DestinationPath dist\Listening-1.9.2-win-x64.zip
 ```
 
-1.9.0 起不再使用自解压 NSIS 封装；1.9.2 改用稳定版 Electron 45.8.2，并通过 `Listening.exe` 启动器向 `Listening-runtime.exe` 传递 `--no-stdio-init` 参数。
+1.9.0 起不再使用自解压 NSIS 封装；1.9.2 改用稳定版 Electron 45.8.2，并通过 `Listening.exe` 启动器向 `Listening-runtime.exe` 传递 `--no-stdio-init --disable-gpu-sandbox` 参数。
 
 ## 项目结构
 
