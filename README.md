@@ -20,16 +20,16 @@ B站直播纯音频悬浮小控件。优先播放直播间的独立纯音频 FLV
 
 ## 下载与使用
 
-当前版本：**v1.9.0**
+当前版本：**v1.9.1**
 
 ### 如何下载 Release 版本
 
 1. 打开 [Releases 页面](https://github.com/FireLeaf-Latsi/Listening/releases)。
-2. 找到 **Listening v1.9.0**。
-3. 在 **Assets** 中下载 [`Listening-1.9.0-win-x64.zip`](https://github.com/FireLeaf-Latsi/Listening/releases/download/v1.9.0/Listening-1.9.0-win-x64.zip)。
+2. 找到 **Listening v1.9.1**。
+3. 在 **Assets** 中下载 [`Listening-1.9.1-win-x64.zip`](https://github.com/FireLeaf-Latsi/Listening/releases/download/v1.9.1/Listening-1.9.1-win-x64.zip)。
 4. **完整解压**压缩包，进入解压出的文件夹，运行其中的 `Listening.exe`。
 
-> 代码页上的 “Download ZIP” 只是源码；要直接使用程序，请下载 Release 里的 `Listening-1.9.0-win-x64.zip`。
+> 代码页上的 “Download ZIP” 只是源码；要直接使用程序，请下载 Release 里的 `Listening-1.9.1-win-x64.zip`。
 >
 > **不要只把 `Listening.exe` 单独拖出来**：它旁边的 `resources`、DLL 等文件是运行必需的。也不要每次运行都重新解压一份。
 
@@ -37,11 +37,13 @@ B站直播纯音频悬浮小控件。优先播放直播间的独立纯音频 FLV
 
 从 1.9.0 起不再使用自解压 NSIS 外壳，而是直接分发解压即用的 Electron 目录：
 
+> 1.9.1 将运行时从 Electron 33.2.0 升级到 46.0.0-beta.6。旧版在 Windows 的 `NUL` 设备不可用时会在启动阶段原生崩溃（`EXCEPTION_BREAKPOINT`），与签名或管理员权限无关；Electron 46 已修复该启动崩溃。46 目前仍是 beta，稳定版发布后应升级到 46 稳定版。
+
 - **不需要安装，也不需要管理员权限**；请不要右键选择“以管理员身份运行”。
 - 建议解压到用户可写目录（如 `D:\Apps\Listening` 或桌面），不要放进 `C:\Program Files`。
 - 当前构建**未签名**，第一次运行 `Listening.exe` 时可能看到 SmartScreen 提示。确认来源后点击「更多信息 → 仍要运行」。
 - 同一个已解压的 `Listening.exe` 被允许运行后，后续正常启动不应重复出现 SmartScreen；**如果每次仍提示，请检查旧快捷方式/文件属性里的“以管理员身份运行此程序”是否被勾选，以及 Windows 11 的 Smart App Control 或企业安全策略**。
-- 旧版 1.8.0 的 `%LOCALAPPDATA%\Listening\app-1.8.0` 缓存可以删除；1.9.0 不再使用自解压缓存目录。
+- 旧版 1.8.0 的 `%LOCALAPPDATA%\Listening\app-1.8.0` 缓存可以删除；1.9.0 起不再使用自解压缓存目录。
 - 账号、设置仍保存在 `%APPDATA%` 下的用户目录中。
 
 - 系统要求：Windows 10/11 x64。
@@ -76,7 +78,7 @@ B站直播纯音频悬浮小控件。优先播放直播间的独立纯音频 FLV
 
 ## 从源码运行
 
-前置：Windows 10/11、Node.js 20+、npm。
+前置：Windows 10/11、Node.js 22.12+、npm。
 
 ```powershell
 npm install
@@ -94,11 +96,11 @@ npm run build
 输出为 `dist\win-unpacked\Listening.exe`。发布包应完整压缩这个目录（包括同目录下的 DLL 和 `resources`），不要把 `Listening.exe` 单独提取出来：
 
 ```powershell
-Copy-Item -Recurse dist\win-unpacked dist\Listening-1.9.0-win-x64
-Compress-Archive -Path dist\Listening-1.9.0-win-x64 -DestinationPath dist\Listening-1.9.0-win-x64.zip
+Copy-Item -Recurse dist\win-unpacked dist\Listening-1.9.1-win-x64
+Compress-Archive -Path dist\Listening-1.9.1-win-x64 -DestinationPath dist\Listening-1.9.1-win-x64.zip
 ```
 
-1.9.0 起不再使用自解压 NSIS 封装；该方式会让每次启动都重新检查解压出的内层 EXE，并可能引入管理员权限问题。
+1.9.0 起不再使用自解压 NSIS 封装；旧封装会多解压一层并可能引入权限问题，1.9.1 继续沿用直接目录分发。
 
 ## 项目结构
 
@@ -135,11 +137,11 @@ tools/                图标生成脚本
 
 - 检查安全软件、代理、VPN 或企业网络策略是否拦截了 `Listening.exe` 或 B 站域名；
 - 在符合政策的前提下，将 `*.bilibili.com`、`*.hdslb.com` 和本机 `127.0.0.1` 加入允许列表；
-- 使用 1.9.0 或更高版本，并先用 Release 压缩包验证。
+- 使用 1.9.1 或更高版本，并先用 Release 压缩包验证。
 
 ## 第三方组件
 
-- Electron 33.2.0，MIT
+- Electron 46.0.0-beta.6，MIT
 - mpegts.js 1.8.0，Apache-2.0，许可证全文见 `renderer/mpegts.LICENSE`
 - hls.js 1.7.5，Apache-2.0，许可证见 `renderer/hls.LICENSE`
 
@@ -151,6 +153,6 @@ tools/                图标生成脚本
 
 第三方组件许可证见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)：
 
-- Electron 33.2.0（MIT）
+- Electron 46.0.0-beta.6（MIT）
 - mpegts.js 1.8.0（Apache-2.0）
 - hls.js 1.7.5（Apache-2.0）

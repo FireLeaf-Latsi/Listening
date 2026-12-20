@@ -1,5 +1,11 @@
 # 更新记录
 
+## 1.9.1
+
+- 将 Electron 从 33.2.0 升级到 46.0.0-beta.6，修复 Windows `NUL` 设备不可用时 Electron 启动即 `EXCEPTION_BREAKPOINT` 崩溃的问题。
+- 这是原生崩溃修复，不是管理员权限或 SmartScreen 设置问题；1.9.0 的目录分发改动保持不变。
+- 46 目前仍为 beta；稳定版发布后应继续升级。
+
 ## 1.9.0
 
 - 发布包改为解压即用的 Electron `win-unpacked` 目录，不再使用自解压 NSIS 外壳。
