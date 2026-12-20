@@ -1,5 +1,11 @@
 # 更新记录
 
+## 1.9.2
+
+- 回退到稳定版 Electron 45.8.2（46 beta 的自动 NUL 修复在本机未生效）。
+- 新增 `Listening.exe` 启动器，自动带 `--no-stdio-init` 启动 `Listening-runtime.exe`；这是 Electron 维护者针对 NUL 设备不可用场景给出的参数。
+- 保持解压即用目录版，不再使用自解压外壳。
+
 ## 1.9.1
 
 - 将 Electron 从 33.2.0 升级到 46.0.0-beta.6，修复 Windows `NUL` 设备不可用时 Electron 启动即 `EXCEPTION_BREAKPOINT` 崩溃的问题。

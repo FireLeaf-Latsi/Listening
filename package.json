@@ -1,7 +1,7 @@
 {
   "name": "listening",
   "productName": "Listening",
-  "version": "1.9.1",
+  "version": "1.9.2",
   "description": "Listening: B站直播纯音频播放器，悬浮小控件、关注直播列表、聊天弹幕、托盘后台",
   "main": "main.js",
   "author": "Listening contributors",
@@ -24,7 +24,7 @@
     "dist": "electron-builder --win dir --x64"
   },
   "devDependencies": {
-    "electron": "46.0.0-beta.6",
+    "electron": "45.8.2",
     "electron-builder": "26.18.0"
   },
   "build": {

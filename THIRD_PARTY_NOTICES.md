@@ -1,6 +1,6 @@
 # 第三方组件
 
-## Electron 46.0.0-beta.6
+## Electron 45.8.2
 
 - 项目：https://github.com/electron/electron
 - 许可证：MIT
