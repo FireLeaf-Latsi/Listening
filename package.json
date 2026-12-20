@@ -1,7 +1,7 @@
 {
   "name": "listening",
   "productName": "Listening",
-  "version": "1.9.2",
+  "version": "1.9.3",
   "description": "Listening: B站直播纯音频播放器，悬浮小控件、关注直播列表、聊天弹幕、托盘后台",
   "main": "main.js",
   "author": "Listening contributors",

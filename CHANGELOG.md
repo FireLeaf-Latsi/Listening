@@ -1,5 +1,11 @@
 # 更新记录
 
+## 1.9.3
+
+- 将两个 EXE 合并回一个：移除 C# 启动器和 `Listening-runtime.exe`，`Listening.exe` 重新就是 Electron 本体。
+- `main.js` 在应用 `ready` 之前追加 `--disable-gpu-sandbox`，继续避免本机 GPU 子进程沙箱读取安装目录失败导致的崩溃循环。
+- 仍使用稳定版 Electron 45.8.2；不再需要 `--no-stdio-init`，因为已确认本机问题是 GPU 沙箱子进程，而不是 NUL 设备。
+
 ## 1.9.2
 
 - 回退到稳定版 Electron 45.8.2（46 beta 的自动 NUL 修复在本机未生效）。

@@ -10,6 +10,9 @@ const { createAudioServer } = require('./lib/audio-proxy');
 
 app.commandLine.appendSwitch('autoplay-policy', 'no-user-gesture-required');
 app.commandLine.appendSwitch('disable-gpu-shader-disk-cache');
+// Windows/DSH 环境下 GPU 子进程的沙箱可能无法读取安装目录，导致反复崩溃并退出。
+// 在 ready 之前追加，Electron 会把这个开关传给 GPU 子进程；不需要单独的启动器。
+app.commandLine.appendSwitch('disable-gpu-sandbox');
 
 const PARTITION = 'persist:bili';
 // 改名后仍复用旧版本的用户目录，避免登录态和设置丢失。

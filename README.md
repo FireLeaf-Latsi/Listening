@@ -20,28 +20,28 @@ B站直播纯音频悬浮小控件。优先播放直播间的独立纯音频 FLV
 
 ## 下载与使用
 
-当前版本：**v1.9.2**
+当前版本：**v1.9.3**
 
 ### 如何下载 Release 版本
 
 1. 打开 [Releases 页面](https://github.com/FireLeaf-Latsi/Listening/releases)。
-2. 找到 **Listening v1.9.2**。
-3. 在 **Assets** 中下载 [`Listening-1.9.2-win-x64.zip`](https://github.com/FireLeaf-Latsi/Listening/releases/download/v1.9.2/Listening-1.9.2-win-x64.zip)。
+2. 找到 **Listening v1.9.3**。
+3. 在 **Assets** 中下载 [`Listening-1.9.3-win-x64.zip`](https://github.com/FireLeaf-Latsi/Listening/releases/download/v1.9.3/Listening-1.9.3-win-x64.zip)。
 4. **完整解压**压缩包，进入解压出的文件夹，运行其中的 `Listening.exe`。
 
-> 代码页上的 “Download ZIP” 只是源码；要直接使用程序，请下载 Release 里的 `Listening-1.9.2-win-x64.zip`。
+> 代码页上的 “Download ZIP” 只是源码；要直接使用程序，请下载 Release 里的 `Listening-1.9.3-win-x64.zip`。
 >
-> **不要只把 `Listening.exe` 单独拖出来**：它旁边的 `Listening-runtime.exe`、`resources`、DLL 等文件都是运行必需的。也不要每次运行都重新解压一份。
+> **不要只把 `Listening.exe` 单独拖出来**：它旁边的 `resources`、DLL 等文件都是运行必需的。也不要每次运行都重新解压一份。
 >
-> `Listening.exe` 是一个很小的启动器：它会带上 `--no-stdio-init --disable-gpu-sandbox` 参数启动同目录的 `Listening-runtime.exe`。请不要删除、改名或直接双击 `Listening-runtime.exe`。
+> 1.9.3 起只有一个 `Listening.exe`（Electron 本体），不再有 `Listening-runtime.exe` 或 C# 启动器；GPU 沙箱开关由 `main.js` 在应用 ready 前设置。
 
 ### 权限与 SmartScreen
 
 从 1.9.0 起不再使用自解压 NSIS 外壳，而是直接分发解压即用的 Electron 目录。
 
-> 1.9.2 使用**稳定版 Electron 45.8.2**。在 Windows 的 `NUL` 设备不可用时，Electron 33 及稳定版 45 仍会在原生启动阶段崩溃（`EXCEPTION_BREAKPOINT`，Electron issue #44881）。Electron 官方对此场景给出的方案是显式传入 `--no-stdio-init`；因此 `Listening.exe` 启动器会传入该参数。46 beta 的自动修复未能在本机解决问题，所以已回退到稳定版 45.8.2。
+> 1.9.3 使用**稳定版 Electron 45.8.2**，并回到单个 EXE。主进程在 `ready` 之前追加 `--disable-gpu-sandbox`，避免本机 Windows 的 GPU 子进程沙箱无法读取安装目录时发生崩溃循环（以前的表现是托盘图标闪一下、应用退出）。
 >
-> 本机还会遇到 Electron **GPU 子进程崩溃循环**：托盘图标闪一下后应用退出。原因是 GPU 子进程的沙箱无法读取当前 Windows 用户目录中的安装文件。启动器额外传入 `--disable-gpu-sandbox` 后应用稳定运行；窗口、托盘和音频仍可用。
+> 请不要从 `F:\deepseekWorkPlace` 这类受限工作区运行。该目录的 Windows 文件权限会阻止 Electron 子进程读取程序文件，即使启动参数已修复也不行；请把完整文件夹放到普通用户可写目录（例如 `C:\Users\<用户名>\AppData\Local\Listening\1.9.3`、`D:\Apps\Listening` 或桌面）。
 
 - **不需要安装，也不需要管理员权限**；请不要右键选择“以管理员身份运行”。
 - 建议解压到用户可写目录（如 `D:\Apps\Listening` 或桌面），不要放进 `C:\Program Files`。
@@ -97,21 +97,14 @@ npm start
 npm run build
 ```
 
-输出为 `dist\win-unpacked\Listening.exe`（Electron 运行时）。发布前按下面步骤生成启动器和最终目录：
+输出为 `dist\win-unpacked\Listening.exe`（单一 Electron 可执行文件，没有额外启动器）。完整压缩这个目录即可：
 
 ```powershell
-# 1) 运行时改名；它必须由启动器带 --no-stdio-init 启动
-Rename-Item dist\win-unpacked\Listening.exe Listening-runtime.exe
-
-# 2) 编译启动器（使用 Windows 自带 .NET Framework 的 csc）
-& "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /target:winexe /optimize+ /win32icon:assets\icon.ico /out:dist\win-unpacked\Listening.exe launcher\ListeningLauncher.cs /r:System.Windows.Forms.dll
-
-# 3) 打包
-Copy-Item -Recurse dist\win-unpacked dist\Listening-1.9.2-win-x64
-Compress-Archive -Path dist\Listening-1.9.2-win-x64 -DestinationPath dist\Listening-1.9.2-win-x64.zip
+Copy-Item -Recurse dist\win-unpacked dist\Listening-1.9.3-win-x64
+Compress-Archive -Path dist\Listening-1.9.3-win-x64 -DestinationPath dist\Listening-1.9.3-win-x64.zip
 ```
 
-1.9.0 起不再使用自解压 NSIS 封装；1.9.2 改用稳定版 Electron 45.8.2，并通过 `Listening.exe` 启动器向 `Listening-runtime.exe` 传递 `--no-stdio-init --disable-gpu-sandbox` 参数。
+1.9.3 起重新使用单个 Electron EXE；`main.js` 在 `ready` 前调用 `app.commandLine.appendSwitch('disable-gpu-sandbox')`，因此不需要命令行参数或第二个 EXE。
 
 ## 项目结构
 
@@ -128,7 +121,6 @@ renderer/             悬浮控件 UI、播放器、关注列表、聊天和设�
   hls.min.js
 assets/               图标
 tools/                图标生成脚本
-launcher/             C# 启动器：带 --no-stdio-init 启动 Electron 运行时
 ```
 
 ## 已知限制
@@ -149,7 +141,7 @@ launcher/             C# 启动器：带 --no-stdio-init 启动 Electron 运行�
 
 - 检查安全软件、代理、VPN 或企业网络策略是否拦截了 `Listening.exe` 或 B 站域名；
 - 在符合政策的前提下，将 `*.bilibili.com`、`*.hdslb.com` 和本机 `127.0.0.1` 加入允许列表；
-- 使用 1.9.2 或更高版本，并先用 Release 压缩包验证。
+- 使用 1.9.3 或更高版本，并先用 Release 压缩包验证。
 
 ## 第三方组件
 
